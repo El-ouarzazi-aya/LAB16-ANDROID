@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0A0A0F">
+
+    <!-- Anneau de fond décoratif (grand) -->
+    <View
+        android:id="@+id/ringOuter"
+        android:layout_width="320dp"
+        android:layout_height="320dp"
+        android:background="@drawable/ring_outer"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintVertical_bias="0.35"/>
+
+    <!-- Anneau pulse animé -->
+    <View
+        android:id="@+id/ringPulse"
+        android:layout_width="260dp"
+        android:layout_height="260dp"
+        android:background="@drawable/ring_pulse"
+        android:alpha="0.4"
+        app:layout_constraintTop_toTopOf="@id/ringOuter"
+        app:layout_constraintBottom_toBottomOf="@id/ringOuter"
+        app:layout_constraintStart_toStartOf="@id/ringOuter"
+        app:layout_constraintEnd_toEndOf="@id/ringOuter"/>
+
+    <!-- Cercle intérieur sombre -->
+    <View
+        android:layout_width="200dp"
+        android:layout_height="200dp"
+        android:background="@drawable/circle_inner"
+        app:layout_constraintTop_toTopOf="@id/ringOuter"
+        app:layout_constraintBottom_toBottomOf="@id/ringOuter"
+        app:layout_constraintStart_toStartOf="@id/ringOuter"
+        app:layout_constraintEnd_toEndOf="@id/ringOuter"/>
+
+    <!-- Affichage du temps -->
+    <TextView
+        android:id="@+id/tvDisplay"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="00:00.00"
+        android:textSize="36sp"
+        android:textColor="#00FFD4"
+        android:fontFamily="monospace"
+        android:textStyle="bold"
+        android:letterSpacing="0.05"
+        app:layout_constraintTop_toTopOf="@id/ringOuter"
+        app:layout_constraintBottom_toBottomOf="@id/ringOuter"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintVertical_bias="0.44"/>
+
+    <!-- Statut -->
+    <TextView
+        android:id="@+id/tvStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="PRÊT"
+        android:textSize="11sp"
+        android:textColor="#555577"
+        android:fontFamily="monospace"
+        android:letterSpacing="0.25"
+        app:layout_constraintTop_toBottomOf="@id/tvDisplay"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="6dp"/>
+
+    <!-- Label APP -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="PULSE CHRONO"
+        android:textSize="13sp"
+        android:textColor="#2A2A4A"
+        android:fontFamily="monospace"
+        android:letterSpacing="0.3"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="52dp"/>
+
+    <!-- Bouton principal -->
+    <Button
+        android:id="@+id/btnAction"
+        android:layout_width="200dp"
+        android:layout_height="52dp"
+        android:text="DÉMARRER"
+        android:textColor="#0A0A0F"
+        android:backgroundTint="#00FFD4"
+        android:textSize="13sp"
+        android:letterSpacing="0.15"
+        android:fontFamily="monospace"
+        android:textStyle="bold"
+        android:stateListAnimator="@null"
+        app:layout_constraintTop_toBottomOf="@id/ringOuter"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="48dp"/>
+
+    <!-- Bouton reset -->
+    <Button
+        android:id="@+id/btnReset"
+        android:layout_width="200dp"
+        android:layout_height="44dp"
+        android:text="RÉINITIALISER"
+        android:textColor="#555577"
+        android:backgroundTint="#12121A"
+        android:textSize="11sp"
+        android:letterSpacing="0.15"
+        android:fontFamily="monospace"
+        android:stateListAnimator="@null"
+        android:visibility="gone"
+        app:layout_constraintTop_toBottomOf="@id/btnAction"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="12dp"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
